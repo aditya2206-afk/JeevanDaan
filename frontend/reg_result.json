@@ -1,0 +1,1 @@
+{"success":true,"message":"Donor registered successfully! Redirecting to dashboard...","data":{"user":{"id":"6b278d8527be660139b13a06","email":"test.integration@jeevandaan.demo","role":"donor"},"redirect":"/donor"}}
