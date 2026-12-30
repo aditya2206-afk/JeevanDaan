@@ -8,3 +8,7 @@ test-results/
 dev.log
 *.log
 .DS_Store
+
+# Local MongoDB database files
+backend/data/
+
