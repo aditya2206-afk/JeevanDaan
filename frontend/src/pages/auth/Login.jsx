@@ -7,11 +7,11 @@ import {
   ShieldCheck,
   Building2,
   Heart,
-  Sparkles,
   AlertCircle,
   Eye,
   EyeOff,
   ArrowRight,
+  CheckCircle,
 } from "lucide-react";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
@@ -34,18 +34,6 @@ export default function Login() {
       }
     }
   }, [isAuthenticated, activeRole, navigate]);
-
-  const demoAccounts = [
-    { role: "Admin", email: "admin@jeevandaan.demo", pass: "Admin@123456", icon: ShieldCheck, color: "text-purple-600 bg-purple-50" },
-    { role: "Donor", email: "donor@jeevandaan.demo", pass: "Donor@123456", icon: Heart, color: "text-[#C8102E] bg-red-50" },
-    { role: "Hospital", email: "hospital@jeevandaan.demo", pass: "Hospital@123456", icon: Building2, color: "text-blue-600 bg-blue-50" },
-    { role: "Blood Lab", email: "bloodlab@jeevandaan.demo", pass: "BloodLab@123456", icon: Droplet, color: "text-amber-600 bg-amber-50" },
-  ];
-
-  const handleFillDemo = (acc) => {
-    setFormData({ email: acc.email, password: acc.pass });
-    if (error) setError("");
-  };
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -119,155 +107,167 @@ export default function Login() {
     <div className="min-h-screen bg-[#F8F8FA] text-[#202124] flex flex-col pt-16">
       <Header />
 
-      <main className="flex-1 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-        <div className="w-full max-w-xl space-y-6">
+      <main className="flex-1 flex items-center justify-center py-16 px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-md space-y-8">
 
-          {/* Card Wrapper */}
-          <div className="bg-white rounded-3xl shadow-xl border border-gray-200 overflow-hidden">
-            {/* Header Strip */}
-            <div className="bg-gradient-to-r from-[#800D1B] via-[#9B1123] to-[#C8102E] p-8 text-white text-center relative">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 mb-3 shadow-inner">
+          {/* Brand Header */}
+          <div className="text-center space-y-4">
+            <Link to="/" className="inline-flex items-center gap-3 group">
+              <div className="w-14 h-14 flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#800D1B] to-[#C8102E] shadow-lg group-hover:shadow-xl transition-all duration-300 group-hover:scale-105">
                 <Droplet className="w-7 h-7 text-white fill-white" />
               </div>
-              <h1 className="text-2xl font-bold tracking-tight">Portal Authentication</h1>
-              <p className="text-xs text-red-100/90 mt-1">
-                Access your Donor, Hospital, Blood Lab, or Admin Portal
+              <div className="flex flex-col text-left">
+                <span className="text-2xl font-bold tracking-tight text-gray-900 group-hover:text-[#C8102E] transition-colors">
+                  Jeevan<span className="text-[#C8102E]">Daan</span>
+                </span>
+                <span className="text-[10px] tracking-wider uppercase font-semibold text-gray-500 -mt-1">
+                  जीवनदान
+                </span>
+              </div>
+            </Link>
+
+            <div className="space-y-1">
+              <h1 className="text-2xl font-bold text-gray-900">Welcome Back</h1>
+              <p className="text-gray-500 text-sm">
+                Sign in to access your dashboard
               </p>
             </div>
+          </div>
 
+          {/* Login Card */}
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
             <div className="p-8 space-y-6">
 
-              {/* Demo Account Quick-Fill Palette */}
-              <div className="bg-[#F8F8FA] rounded-2xl p-4 border border-gray-200/80">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-gray-700 mb-2.5">
-                  <Sparkles className="w-4 h-4 text-[#C8102E]" />
-                  <span>Quick Demo Account Helper</span>
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {demoAccounts.map((acc) => {
-                    const Icon = acc.icon;
-                    return (
-                      <button
-                        key={acc.role}
-                        type="button"
-                        onClick={() => handleFillDemo(acc)}
-                        className="flex flex-col items-center justify-center p-2.5 rounded-xl bg-white border border-gray-200 hover:border-[#C8102E] hover:shadow-xs transition-all text-center group"
-                      >
-                        <div className={`w-7 h-7 rounded-lg ${acc.color} flex items-center justify-center mb-1 group-hover:scale-105 transition-transform`}>
-                          <Icon className="w-4 h-4" />
-                        </div>
-                        <span className="text-xs font-bold text-gray-900">{acc.role}</span>
-                        <span className="text-[10px] text-gray-500 truncate w-full mt-0.5">Fill Credentials</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Error Alert Banner */}
+              {/* Error Alert */}
               {error && (
-                <div className="bg-red-50 border border-red-200 text-red-800 p-4 rounded-2xl flex items-start gap-3 animate-in fade-in duration-200">
+                <div className="bg-red-50 border border-red-200 text-red-800 p-4 rounded-xl flex items-start gap-3 animate-in fade-in duration-200">
                   <AlertCircle className="w-5 h-5 text-[#C8102E] flex-shrink-0 mt-0.5" />
-                  <div className="text-xs leading-relaxed font-medium">{error}</div>
+                  <div className="text-sm leading-relaxed font-medium">{error}</div>
                 </div>
               )}
 
               {/* Login Form */}
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} className="space-y-5">
+                {/* Email Field */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
+                  <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-2">
                     Email Address
                   </label>
                   <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
-                      <Mail className="w-4 h-4" />
+                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
+                      <Mail className="w-5 h-5" />
                     </div>
                     <input
                       type="email"
+                      id="email"
                       name="email"
-                      placeholder="e.g. donor@jeevandaan.demo"
+                      autoComplete="email"
+                      placeholder="Enter your email address"
                       value={formData.email}
                       onChange={handleChange}
                       required
                       disabled={loading}
-                      className="w-full pl-10 pr-4 py-3 bg-[#F8F8FA] border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:bg-white focus:ring-2 focus:ring-[#C8102E] focus:border-transparent outline-none transition disabled:opacity-50"
+                      className="w-full pl-12 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 placeholder:text-gray-400 focus:bg-white focus:ring-2 focus:ring-[#C8102E] focus:border-transparent outline-none transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed hover:border-gray-300"
                     />
                   </div>
                 </div>
 
+                {/* Password Field */}
                 <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <label className="block text-xs font-bold uppercase tracking-wider text-gray-700">
+                  <div className="flex items-center justify-between mb-2">
+                    <label htmlFor="password" className="block text-xs font-semibold uppercase tracking-wider text-gray-700">
                       Password
                     </label>
-                    <span className="text-xs text-gray-400">Minimum 6 characters</span>
                   </div>
                   <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
-                      <Lock className="w-4 h-4" />
+                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
+                      <Lock className="w-5 h-5" />
                     </div>
                     <input
                       type={showPassword ? "text" : "password"}
+                      id="password"
                       name="password"
+                      autoComplete="current-password"
                       placeholder="••••••••••••"
                       value={formData.password}
                       onChange={handleChange}
                       required
                       disabled={loading}
-                      className="w-full pl-10 pr-10 py-3 bg-[#F8F8FA] border border-gray-200 rounded-xl text-sm font-medium text-gray-900 focus:bg-white focus:ring-2 focus:ring-[#C8102E] focus:border-transparent outline-none transition disabled:opacity-50"
+                      className="w-full pl-12 pr-14 py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-900 placeholder:text-gray-400 focus:bg-white focus:ring-2 focus:ring-[#C8102E] focus:border-transparent outline-none transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed hover:border-gray-300"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600"
+                      className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-600 transition-colors"
+                      aria-label={showPassword ? "Hide password" : "Show password"}
                     >
-                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                     </button>
                   </div>
                 </div>
 
+                {/* Submit Button */}
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3.5 px-4 bg-gradient-to-r from-[#800D1B] to-[#C8102E] hover:from-[#700B17] hover:to-[#B50E28] text-white font-bold rounded-xl shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 text-sm disabled:opacity-60 disabled:cursor-not-allowed mt-2"
+                  className="w-full py-3.5 px-6 bg-gradient-to-r from-[#800D1B] to-[#C8102E] hover:from-[#700B17] hover:to-[#B50E28] text-white font-semibold rounded-xl shadow-sm hover:shadow-md transition-all duration-200 flex items-center justify-center gap-2 text-sm disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-[#C8102E] focus:ring-offset-2"
                 >
                   {loading ? (
                     <>
-                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                      <span>Verifying Credentials...</span>
+                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                      <span>Signing in...</span>
                     </>
                   ) : (
                     <>
-                      <span>Sign In to Dashboard</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <span>Sign In</span>
+                      <ArrowRight className="w-5 h-5" />
                     </>
                   )}
                 </button>
               </form>
 
-              {/* Security Reassurance */}
-              <div className="pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-                <div className="flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                  <span>256-bit Encrypted SSL Session</span>
+              {/* Divider */}
+              <div className="relative my-2">
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full border-t border-gray-200" />
                 </div>
-                <div className="flex items-center gap-2">
-                  <Link to="/register/donor" className="text-[#C8102E] font-bold hover:underline">
-                    New Donor? Register
-                  </Link>
+                <div className="relative flex justify-center text-sm">
+                  <span className="px-4 bg-white text-gray-400 font-medium">Or continue with</span>
                 </div>
+              </div>
+
+              {/* Registration Links */}
+              <div className="grid grid-cols-2 gap-3">
+                <Link
+                  to="/register/donor"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 border border-gray-200 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 hover:border-gray-300 hover:text-[#C8102E] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#C8102E] focus:ring-offset-2"
+                >
+                  <Heart className="w-5 h-5" />
+                  <span>Register as Donor</span>
+                </Link>
+
+                <Link
+                  to="/register/facility"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 border border-gray-200 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 hover:border-gray-300 hover:text-[#C8102E] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#C8102E] focus:ring-offset-2"
+                >
+                  <Building2 className="w-5 h-5" />
+                  <span>Register Facility</span>
+                </Link>
+              </div>
+
+              {/* Security Note */}
+              <div className="pt-4 border-t border-gray-100 flex items-center justify-center gap-2 text-xs text-gray-500">
+                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                <span>256-bit Encrypted SSL Session</span>
               </div>
 
             </div>
           </div>
 
-          {/* Facility Register CTA */}
-          <div className="text-center text-xs text-gray-500">
-            Representing a Hospital or Blood Testing Facility?{" "}
-            <Link to="/register/facility" className="text-[#C8102E] font-bold hover:underline">
-              Submit Registration for Admin Approval &rarr;
-            </Link>
-          </div>
+          {/* Footer Note */}
+          <p className="text-center text-xs text-gray-400">
+            Need help? <Link to="/contact" className="text-[#C8102E] font-medium hover:underline">Contact Support</Link>
+          </p>
 
         </div>
       </main>
